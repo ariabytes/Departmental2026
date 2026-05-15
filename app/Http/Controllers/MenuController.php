@@ -81,4 +81,37 @@ class MenuController extends Controller
         return redirect()->route('menus.index')->with('success', 'Menu deleted successfully!');
     }
 
+    public function exportCsv()
+    {
+        $menus = Menu::all();
+
+        $filename = 'menu-' . date('Y-m-d-His') . '.csv';
+
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+
+        $callback = function() use ($menus) {
+            $file = fopen('php://output', 'w');
+
+            fputcsv($file, ['ID', 'Item Name', 'Category', 'Price', 'Description', 'Availability']);
+
+            foreach ($menus as $menu) {
+                fputcsv($file, [
+                    $menu->id,
+                    $menu->item_name,
+                    $menu->category,
+                    $menu->price,
+                    $menu->description,
+                     $menu->availability
+       
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return Response::stream($callback, 200, $headers);
+    }
 }

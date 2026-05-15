@@ -18,6 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::get('menus/export/csv', [MenuController::class, 'exportCsv'])->name('menus.export.csv');
 
     // MENU ROUTE
     Route::resource('/menus', MenuController::class);

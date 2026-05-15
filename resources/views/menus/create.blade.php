@@ -4,7 +4,6 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ __('Add to Menu') }}
             </h2>
-            <a href="{{ 'menus.index' }}">Back to Menu List</a>
         </div>
         
     </x-slot>

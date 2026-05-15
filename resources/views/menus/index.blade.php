@@ -15,7 +15,7 @@
                 <div>
 
                 </div>
-                <div class="p-6">
+                <div class="p-6 gap-2">
                     <table class="table-auto w-full">
                         <thead>
                             <tr class="py-4 text-gray-900 text-xl font-semibold border-b">
@@ -58,6 +58,10 @@
                             @endforelse
                         </tbody>
                     </table>
+                    <br>
+                    <a href="{{ route('menus.export.csv') }}" class="py-2 px-2 bg-gray-300 rounded-lg">
+                            Export CSV
+                    </a>
                 </div>
                                                 
             </div>
